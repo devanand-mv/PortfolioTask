@@ -1,0 +1,54 @@
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+model Project {
+  id              Int      @id @default(autoincrement())
+  title           String
+  description     String
+  longDescription String
+  tags            String   // Comma-separated tags, e.g. "React,Express,SQLite"
+  githubUrl       String?
+  liveUrl         String?
+  image           String   // Path or URL to project image screenshot
+  category        String   // e.g. "Fullstack", "Frontend", "Backend", "Other"
+  createdAt       DateTime @default(now())
+}
+
+model Skill {
+  id        Int      @id @default(autoincrement())
+  name      String
+  category  String   // e.g. "Frontend", "Backend", "Database", "DevOps", "Tools"
+  level     Int      // Proficiency percentage, e.g. 90
+  createdAt DateTime @default(now())
+}
+
+model Experience {
+  id          Int      @id @default(autoincrement())
+  role        String
+  company     String
+  location    String
+  duration    String   // e.g. "2024 - Present" or "Jun 2023 - Dec 2023"
+  description String   // Newline-separated accomplishments
+  createdAt   DateTime @default(now())
+}
+
+model Message {
+  id        Int      @id @default(autoincrement())
+  name      String
+  email     String
+  subject   String
+  message   String
+  createdAt DateTime @default(now())
+}
+
+model Admin {
+  id       Int    @id @default(autoincrement())
+  username String @unique
+  password String // Hashed password
+}
